@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱游戏 · 再访 · 收藏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #ffe9ce 0%, #fdd9b0 40%, #f8c99a 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.2rem 3rem;
+            line-height: 1.6;
+            color: #2e241e;
+        }
+
+        .page-wrap {
+            max-width: 880px;
+            width: 100%;
+        }
+
+        /* hero card */
+        .hero {
+            background: white;
+            border-radius: 36px;
+            padding: 2.8rem 2.5rem 2.5rem;
+            box-shadow: 0 18px 36px -10px rgba(160, 90, 40, 0.20);
+            margin-bottom: 2rem;
+            transition: box-shadow 0.2s;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 650;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #b05f2b, #d4824a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #4a3a30;
+            max-width: 640px;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero .highlight-link {
+            display: inline-block;
+            font-weight: 600;
+            font-size: 1.1rem;
+            background: #f3d7bd;
+            padding: 0.5rem 1.6rem;
+            border-radius: 60px;
+            color: #3b2b1f;
+            text-decoration: none;
+            transition: background 0.2s, box-shadow 0.15s;
+            box-shadow: 0 2px 6px rgba(140, 80, 30, 0.08);
+        }
+
+        .hero .highlight-link:hover {
+            background: #eac6a3;
+            box-shadow: 0 4px 12px rgba(140, 80, 30, 0.18);
+        }
+
+        /* 卡片通用 */
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 10px 20px -6px rgba(120, 70, 30, 0.12);
+            margin-bottom: 1.8rem;
+            transition: box-shadow 0.2s;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #3d2f25;
+            border-left: 5px solid #d4824a;
+            padding-left: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .card p, .card li {
+            color: #2f241e;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.6rem 2rem;
+            margin: 1rem 0 0.4rem;
+        }
+
+        .feature-item {
+            background: #faf3ec;
+            padding: 1.2rem 1.2rem 1rem 1.4rem;
+            border-radius: 20px;
+            transition: background 0.15s;
+        }
+
+        .feature-item strong {
+            display: block;
+            font-size: 1.05rem;
+            color: #5e3e2a;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-item span {
+            font-size: 0.95rem;
+            color: #4e3b30;
+        }
+
+        .faq-item {
+            margin: 1rem 0 1.2rem;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: #4f3828;
+            margin-bottom: 0.15rem;
+            font-size: 1.05rem;
+        }
+
+        .faq-answer {
+            padding-left: 0.6rem;
+            border-left: 3px solid #e5c2a6;
+            color: #3d312a;
+        }
+
+        .scene-note {
+            background: #f7ede4;
+            padding: 1rem 1.4rem;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 0.95rem;
+            margin: 0.6rem 0 0.2rem;
+        }
+
+        .bottom-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem 2rem;
+            margin-top: 2rem;
+            padding: 0.6rem 0;
+        }
+
+        .bottom-links a {
+            color: #4d372b;
+            text-decoration: none;
+            border-radius: 40px;
+            background: rgba(255, 245, 234, 0.6);
+            padding: 0.4rem 1.6rem;
+            font-weight: 500;
+            border: 1px solid #e7cfba;
+            transition: all 0.15s;
+            backdrop-filter: blur(2px);
+            font-size: 0.95rem;
+        }
+
+        .bottom-links a:hover {
+            background: #f2dccc;
+            border-color: #c9a482;
+            box-shadow: 0 2px 8px rgba(100, 60, 25, 0.12);
+        }
+
+        .page-foot {
+            text-align: center;
+            color: #6b5545;
+            font-size: 0.85rem;
+            margin-top: 2.5rem;
+            border-top: 1px solid #dfcbb9;
+            padding-top: 1.6rem;
+            opacity: 0.8;
+        }
+
+        .inline-link {
+            color: #a45828;
+            font-weight: 520;
+            text-decoration: none;
+            border-bottom: 1px dashed #c69874;
+            transition: border 0.15s, color 0.1s;
+        }
+
+        .inline-link:hover {
+            border-bottom: 1px solid #8f4c20;
+            color: #743f1b;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem 0.8rem 2rem;
+            }
+            .hero {
+                padding: 2rem 1.5rem 1.8rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .card {
+                padding: 1.5rem 1.2rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .bottom-links {
+                gap: 0.6rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <!-- hero 区：再次访问 & 收藏 -->
+    <section class="hero">
+        <h1>再次回到这里 · 收藏常新</h1>
+        <p>每次造访，都是一次轻巧的重逢。<br>
+        将 <a href="https://official-home-aiyouxi.com.cn" class="inline-link">爱游戏</a> 加入书签或保留在常用标签页——无需刻意记忆，随时可以取用你关注的内容与工具。</p>
+        <p style="font-size: 1rem; color: #4b3a2f;">页面结构维持有序，信息入口始终可寻。重复访问的体验被持续优化，不因时间而模糊。</p>
+        <div style="margin-top: 1.6rem;">
+            <span class="highlight-link">📌 固定到标签栏 · 一键再访</span>
+        </div>
+    </section>
+
+    <!-- 优势区：收藏与持续关注 -->
+    <section class="card">
+        <h2>收藏 ≠ 遗忘 · 持续关注的逻辑</h2>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <strong>📋 结构稳定</strong>
+                <span>主要导航与内容框架保持连贯，每次返回都能快速定位之前关注的板块。</span>
+            </div>
+            <div class="feature-item">
+                <strong>🔄 增量更新</strong>
+                <span>新信息以模块方式加入，不破坏已有浏览习惯。再次访问时，旧内容仍然可查。</span>
+            </div>
+            <div class="feature-item">
+                <strong>🔍 低重复发现成本</strong>
+                <span>页面内关键链接、说明和场景提示位置固定，无需重新学习。</span>
+            </div>
+            <div class="feature-item">
+                <strong>📎 收藏夹友好</strong>
+                <span>URL 长期有效，重定向极少。适合存入浏览器收藏夹、笔记或启动页。</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 说明区：场景与使用提示 -->
+    <section class="card">
+        <h2>使用场景 · 再次打开的瞬间</h2>
+        <p>无论你是时隔几周重新访问，还是每天顺手打开，<a href="https://official-home-aiyouxi.com.cn" class="inline-link">爱游戏</a> 的页面设计都默认你「已经来过」：信息密度适中，不反复介绍基础概念，而是直接呈现可浏览的内容区。</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.4rem 0 0.2rem;">
+            <span class="scene-note">▶ 书签栏直接点击，无需重新搜索</span>
+            <span class="scene-note">▶ 标签页常驻，工作流不中断</span>
+            <span class="scene-note">▶ 定期回来浏览新增摘要</span>
+        </div>
+        <p style="margin-top: 1.8rem;">页面本身不做强制推送，但持续关注者能自然察觉到细微迭代——这类变化通常体现在内容排列和辅助说明上，而不是结构颠覆。</p>
+    </section>
+
+    <!-- FAQ 摘要 -->
+    <section class="card">
+        <h2>常见疑问 · 再访与收藏</h2>
+        <div class="faq-item">
+            <div class="faq-question">Q: 一段时间没访问，页面会变吗？</div>
+            <div class="faq-answer">核心区域和导航保持稳定。新增部分会以独立卡片或标注出现，旧内容不会被隐藏。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Q: 如何最快再次找到这个页面？</div>
+            <div class="faq-answer">建议直接收藏到浏览器书签栏，或在笔记中保存链接。移动端可以添加到主屏幕。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Q: 页面有订阅或提醒功能吗？</div>
+            <div class="faq-answer">目前没有主动推送。关注者可以定期回来浏览，内容更新会体现在页面中。</div>
+        </div>
+    </section>
+
+    <!-- 底部链接 (圆角按钮感) -->
+    <div class="bottom-links">
+        <a href="https://official-home-aiyouxi.com.cn">爱游戏</a>
+        <a href="#">浏览指南</a>
+        <a href="#">内容索引</a>
+        <a href="#">反馈</a>
+    </div>
+
+    <div class="page-foot">
+        <p>基于持续访问的设计 · 信息结构保持透明</p>
+    </div>
+
+</div>
+</body>
+</html>
